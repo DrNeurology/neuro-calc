@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>neuro-calc · Klinische Rechner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: #f7f7f5;
+    color: #1a1a1a;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 16px;
+    min-height: 100vh;
+  }
+
+  .container { max-width: 640px; margin: 0 auto; }
+
+  header {
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0db;
+  }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #666;
+    margin-bottom: 12px;
+    margin-top: 8px;
+  }
+
+  .tools {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .tool {
+    background: #fff;
+    border: 1px solid #e0e0db;
+    border-radius: 8px;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: all 0.15s;
+    position: relative;
+  }
+
+  .tool:hover {
+    border-color: #2563eb;
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.08);
+    transform: translateY(-1px);
+  }
+
+  .tool .name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tool .desc {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  .tool .meta {
+    font-size: 12px;
+    color: #999;
+    margin-top: 8px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  .tool .arrow {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ccc;
+    font-size: 18px;
+    transition: color 0.15s;
+  }
+
+  .tool:hover .arrow { color: #2563eb; }
+
+  .tool.coming {
+    opacity: 0.6;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .tool.coming .name::after {
+    content: "geplant";
+    font-size: 11px;
+    font-weight: 500;
+    background: #f0f0ec;
+    color: #666;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 8px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .info-box {
+    background: #fff;
+    border: 1px solid #e0e0db;
+    border-radius: 8px;
+    padding: 20px;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  .info-box strong { color: #1a1a1a; }
+
+  .disclaimer {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: #fefce8;
+    border: 1px solid #fde68a;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #713f12;
+    line-height: 1.5;
+  }
+
+  footer {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0db;
+    font-size: 12px;
+    color: #999;
+    text-align: center;
+  }
+
+  footer a {
+    color: #666;
+    text-decoration: none;
+    border-bottom: 1px dotted #999;
+  }
+
+  footer a:hover { color: #2563eb; border-color: #2563eb; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>neuro-calc</h1>
+    <div class="subtitle">Browser-basierte klinische Rechner für die Neurologie und Neurointensivmedizin.</div>
+  </header>
+
+  <div class="section-title">Verfügbare Tools</div>
+
+  <div class="tools">
+    <a href="nicp/" class="tool">
+      <div class="name">nICP-Schätzer</div>
+      <div class="desc">Nicht-invasive Schätzung des intrakraniellen Drucks aus dem TCD-Pulsatility-Index nach Bellner et al. (2004).</div>
+      <div class="meta">Bellner-Formel · TCD</div>
+      <span class="arrow">→</span>
+    </a>
+
+    <div class="tool coming">
+      <div class="name">CPP-Rechner</div>
+      <div class="desc">Berechnung des cerebralen Perfusionsdrucks aus MAP und ICP.</div>
+      <div class="meta">CPP = MAP − ICP</div>
+    </div>
+
+    <div class="tool coming">
+      <div class="name">NIHSS</div>
+      <div class="desc">National Institutes of Health Stroke Scale.</div>
+      <div class="meta">15 Items</div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>Über dieses Projekt.</strong> Eine Sammlung schneller bedside-Tools für den klinischen Alltag. Alle Rechner laufen vollständig im Browser ohne Datenübertragung. Open Source.
+  </div>
+
+  <div class="disclaimer">
+    <strong>Hinweis:</strong> Diese Tools dienen ausschließlich der Lehre und Forschung. Kein zertifiziertes Medizinprodukt. Klinische Entscheidungen müssen immer auf Basis aller verfügbaren Befunde und etablierter Diagnostik getroffen werden.
+  </div>
+
+  <footer>
+    neuro-calc · Open Source
+  </footer>
+
+</div>
+
+</body>
+</html>
