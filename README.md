@@ -2,14 +2,13 @@
 
 Eine Sammlung browser-basierter klinischer Rechner für die Neurologie und Neurointensivmedizin.
 
-**
-    Live:** https://drneurology.github.io/neuro-calc/
+**Live:** https://drneurology.github.io/neuro-calc/
 
 ## Verfügbare Tools
 
 | Tool           | Beschreibung                                                        | Quelle              |
 | -------------- | ------------------------------------------------------------------- | ------------------- |
-| **nICP** | Schätzung des intrakraniellen Drucks aus dem TCD-Pulsatility-Index | Bellner et al. 2004 |
+| **eICP** | Schätzung des intrakraniellen Drucks aus dem TCD-Pulsatility-Index | Bellner et al. 2004 |
 
 ## Geplant
 

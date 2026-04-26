@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Literatur zur nicht-invasiven ICP (nICP) Schätzung</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: #f7f7f5;
+    color: #1a1a1a;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 16px;
+    min-height: 100vh;
+  }
+
+  .container { max-width: 720px; margin: 0 auto; }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #666;
+    text-decoration: none;
+    margin-bottom: 20px;
+    transition: color 0.15s;
+  }
+  .back:hover { color: #2563eb; }
+
+  header {
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0db;
+  }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  .intro {
+    background: #fff;
+    border: 1px solid #e0e0db;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  .study {
+    background: #fff;
+    border: 1px solid #e0e0db;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .study-rank {
+    display: inline-block;
+    background: #f0f0ec;
+    color: #666;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+
+  .study-rank.gold { background: #fef3c7; color: #92400e; }
+  .study-rank.silver { background: #e0e7ff; color: #3730a3; }
+  .study-rank.bronze { background: #fee2e2; color: #991b1b; }
+
+  .study h2 {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .citation {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  .study-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    color: #555;
+    background: #f0f0ec;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  .study p {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.65;
+    margin-bottom: 12px;
+  }
+
+  .study p:last-of-type { margin-bottom: 0; }
+
+  .study strong { color: #1a1a1a; font-weight: 600; }
+
+  .formula-box {
+    background: #f7f7f5;
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    border-left: 3px solid #2563eb;
+  }
+
+  .formula-box .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #666;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .formula-box code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    color: #1a1a1a;
+    display: block;
+    line-height: 1.6;
+  }
+
+  .takeaway {
+    background: #f0fdf4;
+    border-left: 3px solid #16a34a;
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: #14532d;
+    line-height: 1.5;
+  }
+  .takeaway strong { color: #14532d; }
+
+  .study-link {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 13px;
+    color: #2563eb;
+    text-decoration: none;
+    border-bottom: 1px dotted #2563eb;
+  }
+  .study-link:hover { color: #1d4ed8; border-color: #1d4ed8; }
+
+  .summary-box {
+    background: #fff;
+    border: 1px solid #e0e0db;
+    border-radius: 8px;
+    padding: 24px;
+    margin-top: 24px;
+  }
+
+  .summary-box h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .summary-box p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+  .summary-box p:last-child { margin-bottom: 0; }
+
+  footer {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0db;
+    font-size: 12px;
+    color: #999;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <a href="../" class="back">← zurück zur Übersicht</a>
+
+  <header>
+    <h1>Literatur</h1>
+    <div class="subtitle">Die wichtigsten Studien zur nicht-invasiven ICP-Schätzung mittels transkranieller Doppler-Sonographie.</div>
+  </header>
+
+  <div class="intro">
+    <strong>Hintergrund:</strong> Verschiedene Formeln und Modelle wurden entwickelt um den intrakraniellen Druck nicht-invasiv über die TCD-Spektralkurve abzuleiten. Ihre Genauigkeit wird aber kontrovers diskutiert. Die folgenden fünf Arbeiten bilden den heutigen Evidenz-Konsens ab.
+  </div>
+
+  <!-- STUDY 1: IMPRESSIT-2 -->
+  <div class="study">
+    <span class="study-rank gold">Multicenter-Studie</span>
+    <h2>Transcranial Doppler as a screening test to exclude intracranial hypertension in brain-injured patients: the IMPRESSIT-2
+    prospective multicenter international study</h2>
+    <div class="citation">Rasulo FA et al. <em>Critical Care</em> 2022;26:110</div>
+
+    <div class="study-meta">
+      <span class="tag">prospektiv</span>
+      <span class="tag">16 Zentren</span>
+      <span class="tag">n = 262</span>
+      <span class="tag">TBI · SAB · ICB · Stroke</span>
+    </div>
+
+    <p>An 16 internationalen Intensivstationen wurden 262 Patienten mit akuter Hirnverletzung eingeschlossen und der TCD-geschätzte ICP gegen den invasiv gemessenen Goldstandard verglichen — insgesamt 687 paarweise Messungen.</p>
+
+    <div class="formula-box">
+      <div class="label">verwendete Formel (Czosnyka-Methode)</div>
+      <code>nCPP = MAP × (FV<sub>d</sub> / FV<sub>m</sub>) + 14<br>nICP = MAP − nCPP</code>
+    </div>
+
+    <p><strong>Ergebnis:</strong> Negativer prädiktiver Wert je nach Schwelle: 91,3 % (>20 mmHg), 95,6 % (>22 mmHg), 98,6 % (>25 mmHg). Bias zwischen TCD- und invasivem ICP: −3,3 mmHg (Limits of Agreement: −26,1 bis +19,5 mmHg).</p>
+
+    <div class="takeaway">
+      <strong>Take-home:</strong> ICPtcd has a high NPV in ruling out intracranial hypertension and may be useful to clinicians in situations where
+      invasive methods cannot be used or not available
+    </div>
+
+    <a href="https://ccforum.biomedcentral.com/articles/10.1186/s13054-022-03978-2" class="study-link" target="_blank" rel="noopener">Volltext öffnen →</a>
+  </div>
+
+  <!-- STUDY 2: Robba/Fernando BMJ -->
+  <div class="study">
+    <span class="study-rank gold">Meta-Analyse</span>
+    <h2>Diagnosis of elevated intracranial pressure in critically ill adults: systematic review and meta-analysis &amp; Meta-Analyse</h2>
+    <div class="citation">Fernando SM, Robba C et al. <em>BMJ</em> 2019;366:l4225</div>
+
+    <div class="study-meta">
+      <span class="tag">Meta-Analyse</span>
+      <span class="tag">BMJ</span>
+      <span class="tag">n = 794 (Patientendaten)</span>
+      <span class="tag">6 Datenbanken</span>
+    </div>
+
+    <p>Vergleich von vier Bedside-Methoden zur ICP-Beurteilung: körperliche Untersuchung, CT, ONSD-Sonographie und TCD. Die Meta-Analyse poolte individuelle Patientendaten aus mehreren Studien (Schwelle: ICP ≥ 20 mmHg).</p>
+
+    <div class="formula-box">
+      <div class="label">untersuchte Methoden</div>
+      <code>1) TCD-PI allein (Bellner-Typ): ICP = a × PI + b<br>2) TCD-ABP-Modelle: kombinierte Analyse von FV und arteriellem Druck</code>
+    </div>
+
+    <p><strong>Ergebnis:</strong> Die AUROC-Werte für TCD-PI allein streuten erheblich zwischen den Studien (0,55 bis 0,72) — das Pooling war wegen Heterogenität nicht möglich. Kombinierte TCD-ABP-Methoden schnitten deutlich besser ab: gepoolte AUROC = 0,85 (95 %-KI 0,78–0,91).</p>
+
+    <div class="takeaway">
+      <strong>Take-home:</strong> Der reine PI-basierte Ansatz (Bellner) ist unzuverlässig. Methoden, die zusätzlich den arteriellen Druck integrieren, erreichen klinisch nutzbare Genauigkeit. Der Aufwand ist aber höher.
+    </div>
+
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6651068/" class="study-link" target="_blank" rel="noopener">Volltext öffnen →</a>
+  </div>
+
+  <!-- STUDY 3: Cardim 2016 -->
+  <div class="study">
+    <span class="study-rank silver">Methodische Übersicht</span>
+    <h2>Nicht-invasives ICP-Monitoring mittels TCD: Ist es möglich?</h2>
+    <div class="citation">Cardim D, Robba C, Czosnyka M et al. <em>Neurocrit Care</em> 2016;25:473–491</div>
+
+    <div class="study-meta">
+      <span class="tag">Review</span>
+      <span class="tag">Cambridge-Gruppe</span>
+      <span class="tag">4 Methoden im Vergleich</span>
+    </div>
+
+    <p>Die definitive methodische Übersicht aus Cambridge: ein systematischer Vergleich aller etablierten TCD-basierten nICP-Methoden, jeweils mit ihren physiologischen Annahmen, mathematischen Grundlagen und Validierungsdaten.</p>
+
+    <div class="formula-box">
+      <div class="label">die vier verglichenen Formeln</div>
+      <code>nICP_PI: lineare Regression aus PI (Bellner-Typ)<br>nICP_FVd: nCPP = MAP × (FV<sub>d</sub> / FV<sub>m</sub>); nICP = MAP − nCPP<br>nICP_CrCP: basiert auf Critical Closing Pressure (Varsos)<br>nICP_BB: "Black-Box"-Modell (Schmidt) — Transferfunktion zwischen ABP und ICP</code>
+    </div>
+
+    <p><strong>Ergebnis:</strong> Keine Methode ist allein zuverlässig genug für absolute ICP-Werte. Trends und Verläufe werden besser abgebildet als Einzelmessungen. Komplexere mathematische Modelle (BB, CrCP) sind etwas genauer, aber praktisch aufwändiger.</p>
+
+    <div class="takeaway">
+      <strong>Take-home:</strong> Die TCD-basierte ICP-Schätzung ist ein Verlaufsparameter, kein Quantifizierungstool. Welche Methode am besten passt, hängt vom klinischen Setting ab.
+    </div>
+
+    <a href="https://pubmed.ncbi.nlm.nih.gov/27220715/" class="study-link" target="_blank" rel="noopener">PubMed öffnen →</a>
+  </div>
+
+  <!-- STUDY 4: Martinez-Palacios 2024 -->
+  <div class="study">
+    <span class="study-rank silver">Aktuelle Übersicht</span>
+    <h2>Nicht-invasive ICP-Monitoring-Methoden bei TBI: Scoping Review</h2>
+    <div class="citation">Martínez-Palacios K et al. <em>J Neurotrauma</em> 2024</div>
+
+    <div class="study-meta">
+      <span class="tag">Scoping Review</span>
+      <span class="tag">22 Studien</span>
+      <span class="tag">aktuell</span>
+    </div>
+
+    <p>Aktuelle systematische Übersicht über alle TCD-basierten nICP-Methoden bei Schädel-Hirn-Trauma, mit besonderem Fokus auf den Einsatz in ressourcenarmen Settings (LMICs).</p>
+
+    <div class="formula-box">
+      <div class="label">Klassifikation der Methoden</div>
+      <code>Mathematische Modelle: Schmidt, Aaslid/Czosnyka, Kashif (höhere Korrelation, aufwändiger)<br>Nicht-mathematische Methoden: PI-basierte Formeln wie Bellner (einfach, weniger genau)</code>
+    </div>
+
+    <p><strong>Ergebnis:</strong> Mathematische Methoden korrelieren leicht besser mit dem invasiven ICP, vor allem bei der Verlaufsbeobachtung. Formel-basierte Methoden zeigen ihre Stärke beim <em>Ausschluss</em> einer Hypertension (hoher NPV).</p>
+
+    <div class="takeaway">
+      <strong>Take-home:</strong> TCD-Methoden sind besonders wertvoll bei Risikopatienten in ressourcenarmen Settings, wo invasives Monitoring nicht verfügbar ist. Trends sind aussagekräftiger als Einzelwerte.
+    </div>
+
+    <a href="https://pubmed.ncbi.nlm.nih.gov/37861291/" class="study-link" target="_blank" rel="noopener">PubMed öffnen →</a>
+  </div>
+
+  <!-- STUDY 5: Zweifel 2012 -->
+  <div class="study">
+    <span class="study-rank bronze">Skeptische Kontra-Studie</span>
+    <h2>Reliabilität des PI zur Beurteilung von ICP und CPP bei SHT-Patienten</h2>
+    <div class="citation">Zweifel C, Czosnyka M et al. <em>Neurosurgery</em> 2012;71:853–861</div>
+
+    <div class="study-meta">
+      <span class="tag">retrospektiv</span>
+      <span class="tag">Cambridge</span>
+      <span class="tag">große Datenbank</span>
+    </div>
+
+    <p>Die wichtigste Studie, die Bellners optimistische Ergebnisse relativiert: Die Cambridge-Gruppe analysierte ihre eigene umfangreiche TCD-/ICP-Datenbank von SHT-Patienten und prüfte, ob die behauptete enge Korrelation zwischen PI und ICP reproduzierbar ist.</p>
+
+    <div class="formula-box">
+      <div class="label">geprüfte Bellner-Formel</div>
+      <code>ICP = 10,93 × PI − 1,28</code>
+    </div>
+
+    <p><strong>Ergebnis:</strong> Die ursprüngliche Korrelation r = 0,938 von Bellner war ein Ausreißer und konnte nicht repliziert werden. Der PI wird durch zahlreiche extracerebrale Faktoren beeinflusst (PaCO<sub>2</sub>, ABP, Vasospasmus, arterielle Compliance). Allerdings: Sehr hohe oder niedrige PI-Werte können trotzdem klinisch hinweisend sein.</p>
+
+    <div class="takeaway">
+      <strong>Take-home:</strong> Der PI allein ist kein zuverlässiges quantitatives ICP-Maß. Aber als Triage-Hilfe bleibt er nützlich: ein PI &gt; 1,4 sollte an erhöhten ICP denken lassen und die Indikation zum invasiven Monitoring stützen.
+    </div>
+
+    <a href="https://pubmed.ncbi.nlm.nih.gov/22791038/" class="study-link" target="_blank" rel="noopener">PubMed öffnen →</a>
+  </div>
+
+  <!-- SYNTHESIS -->
+  <div class="summary-box">
+    <h3>Synthese der Evidenzlage</h3>
+    <p>Die TCD-basierte ICP-Schätzung hat sich von einem hoffnungsvollen Quantifizierungs-Tool (Bellner 2004) zu einem etablierten <strong>Screening-Instrument zum Ausschluss intrakranieller Hypertension</strong> entwickelt (Rasulo 2022).</p>
+    <p>Reine PI-Formeln sind einfach anwendbar, aber für absolute ICP-Werte zu ungenau. Komplexere Modelle (Schmidt, Czosnyka), die zusätzlich den arteriellen Druck integrieren, sind genauer, aber aufwändiger. Ihr Hauptwert liegt im <strong>Verlauf</strong> und bei der <strong>Triage</strong>: Wann ist invasives Monitoring nötig, wann reicht non-invasives Verfolgen?</p>
+    <p>Für den klinischen Einsatz dieses Rechners gilt daher: niedrige Werte sind beruhigend (hoher NPV), hohe Werte sollten Anlass zur weiteren Diagnostik geben.</p>
+  </div>
+
+  <footer>
+    Stand: April 2026 · Educational Tool
+  </footer>
+
+</div>
+
+</body>
+</html>
